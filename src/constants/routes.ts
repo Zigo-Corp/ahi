@@ -10,6 +10,8 @@ export const ROUTES = {
   newPassword: '/nueva-contrasena',
   profile: '/perfil',
   explore: '/explorar',
+  terms: '/terminos',
+  privacy: '/privacidad',
   sharedList: '/l/:slug',
   publicProfile: '/:username',
 } as const;

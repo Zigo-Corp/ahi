@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Container from '@components/Container';
 import Button from '@components/Button';
+import LegalNotice from '@components/LegalNotice';
 import ConfigNotice from '@components/ConfigNotice';
 import Modal from '@components/Modal';
 import { Isotipo } from '@components/BrandLogo';
@@ -180,6 +181,7 @@ export default function Register() {
             <Button type="submit" size="lg" disabled={!configured || submitting}>
               {submitting ? 'Creando tu cuenta…' : 'Crear mi cuenta'}
             </Button>
+            <LegalNotice />
           </form>
 
           <p className="text-navy/70 mt-6 text-center text-sm">

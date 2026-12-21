@@ -16,6 +16,8 @@ const ForgotPassword = lazy(() => import('@pages/ForgotPassword'));
 const NewPassword = lazy(() => import('@pages/NewPassword'));
 const Profile = lazy(() => import('@pages/Profile'));
 const Explore = lazy(() => import('@pages/Explore'));
+const Terms = lazy(() => import('@pages/Terms'));
+const Privacy = lazy(() => import('@pages/Privacy'));
 const PublicProfile = lazy(() => import('@pages/PublicProfile'));
 const NotFound = lazy(() => import('@pages/NotFound'));
 
@@ -59,6 +61,8 @@ export const router = createBrowserRouter([
       { path: ROUTES.forgotPassword, element: <ForgotPassword /> },
       { path: ROUTES.newPassword, element: <NewPassword /> },
       { path: ROUTES.explore, element: <Explore /> },
+      { path: ROUTES.terms, element: <Terms /> },
+      { path: ROUTES.privacy, element: <Privacy /> },
       { path: ROUTES.sharedList, element: <SharedList /> },
       // Perfil público ahí.com/usuario: al final, tras rutas fijas.
       { path: ROUTES.publicProfile, element: <PublicProfile /> },

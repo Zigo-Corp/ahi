@@ -1,15 +1,14 @@
 import { Link } from 'react-router-dom';
 import Container from '@components/Container';
 import ButtonLink from '@components/ButtonLink';
-import BrandLogo, { Sorprenderte } from '@components/BrandLogo';
+import BrandLogo, { Adivinarte, Sorprenderte } from '@components/BrandLogo';
 import InstallApp from '@components/InstallApp';
 import { BRAND_COPY } from '@constants/copy';
 import { ROUTES } from '@constants/routes';
 
 /**
- * Footer con el logo oficial, CTA final y navegación real.
- * Sin enlaces muertos: lo legal se agregará cuando existan esas
- * páginas; mientras tanto no se finge que existen.
+ * Footer con el logo oficial, CTA final, navegación real y
+ * bloque legal con enlaces a términos y privacidad.
  */
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -58,12 +57,34 @@ export default function Footer() {
             <Link to={ROUTES.profile} className="hover:text-orange">
               Mi perfil
             </Link>
+            <Link to={ROUTES.terms} className="hover:text-orange">
+              Términos de uso
+            </Link>
+            <Link to={ROUTES.privacy} className="hover:text-orange">
+              Política de privacidad
+            </Link>
             <InstallApp variant="footer" />
           </nav>
         </div>
 
-        <div className="border-white/10 mt-14 border-t pt-6 text-center text-xs text-gray-institutional">
-          &copy; {year} {BRAND_COPY.domain}. Todos los derechos reservados.
+        <div className="border-white/10 mt-14 space-y-1.5 border-t pt-6 text-center text-xs text-gray-institutional">
+          <p>
+            &copy; {year} 🎁 ahí.com™ | el regalo perfecto.
+          </p>
+          <p>
+            Porque regalar no debería ser <Adivinarte dark />.
+          </p>
+          <p>Todos los derechos reservados.</p>
+          <p>Tecnología Zigo Corp™</p>
+          <p className="pt-2">
+            <Link to={ROUTES.terms} className="font-semibold text-white hover:text-orange">
+              Términos de uso
+            </Link>
+            {' · '}
+            <Link to={ROUTES.privacy} className="font-semibold text-white hover:text-orange">
+              Política de privacidad
+            </Link>
+          </p>
         </div>
       </Container>
     </footer>

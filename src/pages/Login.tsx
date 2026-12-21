@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Container from '@components/Container';
 import Button from '@components/Button';
+import LegalNotice from '@components/LegalNotice';
 import ConfigNotice from '@components/ConfigNotice';
 import { useAuth } from '@hooks/useAuth';
 import { ROUTES } from '@constants/routes';
@@ -95,6 +96,7 @@ export default function Login() {
             <Button type="submit" size="lg" disabled={!configured || submitting}>
               {submitting ? 'Ingresando…' : 'Ingresar'}
             </Button>
+            <LegalNotice />
           </form>
 
           <p className="text-navy/70 mt-6 text-center text-sm">
