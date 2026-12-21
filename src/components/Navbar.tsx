@@ -26,11 +26,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-gray-light bg-cream/95 backdrop-blur">
       <Container>
         <nav
-          className="flex min-h-20 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3"
+          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0 py-1.5 sm:min-h-20 sm:gap-x-4 sm:gap-y-2 sm:py-3"
           aria-label="Navegación principal"
         >
           <Link to={ROUTES.home} aria-label={`${BRAND_COPY.domain} — inicio`}>
-            <BrandLogo withTagline trademark />
+            <span className="-my-1 origin-left scale-90 sm:my-0 sm:scale-100"><BrandLogo withTagline trademark /></span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -84,7 +84,7 @@ export default function Navbar() {
           </div>
         </nav>
         <nav
-          className="flex items-center gap-2 border-t border-gray-light/70 py-2 text-[15px] font-bold text-navy sm:gap-3"
+          className="flex items-center gap-1.5 border-t border-gray-light/70 py-1 text-sm font-bold text-navy sm:gap-3 sm:py-2 sm:text-[15px]"
           aria-label="Secciones de ahí.com"
         >
           <a href="/#que-es" className="rounded-full px-2 py-1 hover:text-lavender">¿Qué es?</a>
