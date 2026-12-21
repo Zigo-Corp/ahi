@@ -30,13 +30,10 @@ export default function Navbar() {
           aria-label="Navegación principal"
         >
           <Link to={ROUTES.home} aria-label={`${BRAND_COPY.domain} — inicio`}>
-            <BrandLogo />
+            <BrandLogo withTagline trademark />
           </Link>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <ButtonLink to={ROUTES.explore} variant="ghost" size="sm">
-              Explorar
-            </ButtonLink>
             <InstallApp />
             {configured && loading ? (
               <span className="text-navy/60 text-sm" aria-live="polite">
@@ -85,6 +82,16 @@ export default function Navbar() {
               </>
             )}
           </div>
+        </nav>
+        <nav
+          className="flex items-center gap-2 border-t border-gray-light/70 py-2 text-[15px] font-bold text-navy sm:gap-3"
+          aria-label="Secciones de ahí.com"
+        >
+          <a href="/#que-es" className="rounded-full px-2 py-1 hover:text-lavender">¿Qué es?</a>
+          <span aria-hidden="true" className="text-plum/50">·</span>
+          <a href="/#como-funciona" className="rounded-full px-2 py-1 hover:text-lavender">¿Cómo funciona?</a>
+          <span aria-hidden="true" className="text-plum/50">·</span>
+          <Link to={ROUTES.explore} className="rounded-full px-2 py-1 hover:text-lavender">Explorar</Link>
         </nav>
       </Container>
     </header>

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ListPlus, Share2, Gift } from 'lucide-react';
 import Container from '@components/Container';
+import VideoClip from '@components/landing/VideoClip';
 import { fadeInUp, staggerChildren } from '@animations/variants';
 
 const STEPS = [
@@ -28,7 +29,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="como-funciona" className="bg-cream py-20">
+    <section id="como-funciona" className="scroll-mt-28 bg-cream py-20">
       <Container>
         <motion.div
           initial="hidden"
@@ -65,6 +66,7 @@ export default function HowItWorks() {
             </motion.div>
           ))}
         </motion.div>
+        <VideoClip />
       </Container>
     </section>
   );

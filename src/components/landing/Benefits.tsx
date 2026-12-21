@@ -33,7 +33,7 @@ const BENEFITS = [
 
 export default function Benefits() {
   return (
-    <section className="bg-cream py-20">
+    <section id="que-es" className="scroll-mt-28 bg-cream py-20">
       <Container>
         <motion.div
           initial="hidden"

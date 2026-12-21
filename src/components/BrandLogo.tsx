@@ -27,10 +27,12 @@ export function Isotipo({
 export default function BrandLogo({
   dark = false,
   withTagline = false,
+  trademark = false,
   className = '',
 }: {
   dark?: boolean;
   withTagline?: boolean;
+  trademark?: boolean;
   className?: string;
 }) {
   return (
@@ -40,6 +42,7 @@ export default function BrandLogo({
         <span className={`font-sans text-3xl font-black tracking-tight ${dark ? 'text-white' : 'text-navy'}`}>
           ah<span className="relative inline-block">ı<span aria-hidden="true" className="absolute -top-1 left-1/2 h-1.5 w-4 -translate-x-1/3 -rotate-[30deg] rounded-full bg-orange" /></span>
           <span className={dark ? 'text-orange' : 'text-lavender'}>.com</span>
+          {trademark && <sup className="ml-0.5 align-super text-[0.45em] font-extrabold">™</sup>}
         </span>
         {withTagline && (
           <span className="mt-1 font-sans text-sm font-bold text-orange">el regalo perfecto</span>
