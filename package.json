@@ -12,7 +12,8 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "prebuild": "node scripts/decode-assets.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
