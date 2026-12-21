@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahi.com/sitemap.xml
+Sitemap: https://xn--ah-oja.com/sitemap.xml

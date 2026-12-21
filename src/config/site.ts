@@ -4,8 +4,7 @@
  */
 export const siteConfig = {
   name: 'ahí',
-  tagline: 'él regalo perfecto',
-  description:
-    '¿No sabes qué regalarle? En ahí descubre lo que realmente desea recibir.',
-  url: import.meta.env.VITE_SITE_URL ?? 'https://ahi.com',
+  tagline: 'el regalo perfecto',
+  description: '¿No sabes qué regalarle? En ahí descubre lo que realmente desea recibir.',
+  url: import.meta.env.VITE_SITE_URL ?? 'https://xn--ah-oja.com',
 } as const;

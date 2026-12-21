@@ -3,57 +3,44 @@
 @tailwind utilities;
 
 /**
- * TOKENS DE MARCA — "ahí"
- * ------------------------------------------------------------------
- * Paleta oficial cerrada (9 colores). No introducir hexadecimales
- * nuevos en componentes: siempre referenciar estas variables a través
- * de las clases de Tailwind (bg-navy, text-gray-institutional, etc).
+ * TOKENS DE MARCA — ahí.com, identidad V3 aprobada por Rubén
+ * (2026-12-20, mezcla V1+V2 con corrección anti-Amazon).
+ * Isotipo plano: í sans serif blanca, acento naranja #FF7A1A,
+ * fondo azul #1E293B. Fondo crema cálido, tarjetas blancas,
+ * botones lavanda-violeta #6D5DF6, naranja solo como firma.
+ * Todo el texto en Nunito con sus variaciones.
  */
 :root {
-  --color-navy: #1e2b50;
-  --color-orange: #ff7b16;
+  --color-navy: #1e293b;
+  --color-orange: #ff7a1a;
+  --color-lavender: #6d5df6;
+  --color-cream: #fff9f2;
+  --color-plum: #2b1b3d;
   --color-white: #ffffff;
-  --color-gray-institutional: #a9a9a9;
-  --color-gray-light: #eaeaea;
-  --color-success: #2e8b57;
+  --color-gray-institutional: #6b7280;
+  --color-gray-light: #efe7dc;
+  --color-success: #059669;
   --color-wine: #8b1e3f;
-  --color-link: #3f66d7;
-  --color-black: #111111;
-
+  --color-link: #6d5df6;
+  --color-black: #2b1b3d;
   --radius-card: 1.25rem;
   --radius-control: 0.75rem;
 }
 
 @layer base {
-  html {
-    @apply scroll-smooth;
-  }
-
-  body {
-    @apply bg-white font-sans font-regular text-black antialiased;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-sans font-bold text-navy;
-  }
-
-  /* Accesibilidad: respeta la preferencia de movimiento reducido. */
+  html { @apply scroll-smooth; }
+  body { @apply bg-cream font-sans font-regular text-plum antialiased; }
+  h1, h2, h3, h4 { @apply font-sans font-extrabold text-navy; }
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
-
   :focus-visible {
-    outline: 2px solid var(--color-orange);
+    outline: 3px solid var(--color-lavender);
     outline-offset: 2px;
   }
 }

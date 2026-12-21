@@ -7,29 +7,28 @@ const STEPS = [
   {
     icon: ListPlus,
     step: '01',
-    title: 'Crea tu lista',
+    title: 'Crea tu cuenta y tu lista',
     description:
-      'Agrega los regalos que realmente quieres recibir: desde una idea suelta hasta el producto exacto.',
+      'Regístrate en menos de un minuto y agrega los regalos que realmente quieres recibir, con talla, color o enlace si quieres.',
   },
   {
     icon: Share2,
     step: '02',
     title: 'Compártela',
     description:
-      'Envíasela a familia, amigos o pareja. Ellos ven exactamente qué deseas, sin arruinar la sorpresa.',
+      'Envía tu enlace por WhatsApp a familia, amigos o pareja. Ellos eligen y marcan “Yo me encargo” en secreto, sin crear cuenta y sin arruinar la sorpresa.',
   },
   {
     icon: Gift,
     step: '03',
     title: 'Recibe el regalo perfecto',
-    description:
-      'Quien te regale ya sabe qué acertar. Tú solo disfrutas el momento.',
+    description: 'Quien te regale ya sabe qué acertar. Tú solo disfrutas el momento.',
   },
 ] as const;
 
 export default function HowItWorks() {
   return (
-    <section id="como-funciona" className="bg-white py-24">
+    <section id="como-funciona" className="bg-cream py-20">
       <Container>
         <motion.div
           initial="hidden"
@@ -38,12 +37,8 @@ export default function HowItWorks() {
           variants={fadeInUp}
           className="mx-auto mb-14 max-w-xl text-center"
         >
-          <h2 className="text-3xl font-bold text-navy sm:text-4xl">
-            Cómo funciona
-          </h2>
-          <p className="mt-4 text-gray-institutional">
-            Tres pasos. Nada más.
-          </p>
+          <h2 className="text-3xl font-bold text-navy sm:text-4xl">Cómo funciona</h2>
+          <p className="text-navy/70 mt-4">Tres pasos. Nada más.</p>
         </motion.div>
 
         <motion.div
@@ -59,14 +54,14 @@ export default function HowItWorks() {
               variants={fadeInUp}
               className="flex flex-col items-center text-center sm:items-start sm:text-left"
             >
-              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-orange/10">
-                <Icon className="h-6 w-6 text-orange" strokeWidth={2} />
+              <div className="bg-lavender/10 mb-5 flex h-14 w-14 items-center justify-center rounded-full">
+                <Icon className="h-6 w-6 text-lavender" strokeWidth={2} />
               </div>
-              <span className="mb-1 text-sm font-semibold text-orange">
+              <span className="mb-1 rounded-full bg-orange px-2.5 py-0.5 text-xs font-bold text-navy">
                 {step}
               </span>
               <h3 className="mb-2 text-xl font-bold text-navy">{title}</h3>
-              <p className="text-sm text-gray-institutional">{description}</p>
+              <p className="text-navy/70 text-sm">{description}</p>
             </motion.div>
           ))}
         </motion.div>

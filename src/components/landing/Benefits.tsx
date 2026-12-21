@@ -21,7 +21,7 @@ const BENEFITS = [
     icon: Users,
     title: 'Sin repetir ni cruzar regalos',
     description:
-      'Familia y amigos ven qué ya fue elegido, sin arruinar la sorpresa.',
+      'Quien elige un deseo marca “Yo me encargo” en secreto: nadie repite el regalo y la sorpresa se mantiene.',
   },
   {
     icon: Clock,
@@ -33,7 +33,7 @@ const BENEFITS = [
 
 export default function Benefits() {
   return (
-    <section className="bg-white py-24">
+    <section className="bg-cream py-20">
       <Container>
         <motion.div
           initial="hidden"
@@ -45,7 +45,7 @@ export default function Benefits() {
           <h2 className="text-3xl font-bold text-navy sm:text-4xl">
             Regalar deja de ser un juego de adivinanzas
           </h2>
-          <p className="mt-4 text-gray-institutional">
+          <p className="text-navy/70 mt-4">
             ahí no vende productos. Vende la certeza de acertar.
           </p>
         </motion.div>
@@ -60,13 +60,11 @@ export default function Benefits() {
           {BENEFITS.map(({ icon: Icon, title, description }) => (
             <motion.div key={title} variants={fadeInUp}>
               <Card className="h-full">
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-control bg-orange/10">
-                  <Icon className="h-6 w-6 text-orange" strokeWidth={2} />
+                <div className="bg-lavender/10 mb-4 flex h-11 w-11 items-center justify-center rounded-control">
+                  <Icon className="h-6 w-6 text-lavender" strokeWidth={2} />
                 </div>
                 <h3 className="mb-2 text-lg font-bold text-navy">{title}</h3>
-                <p className="text-sm text-gray-institutional">
-                  {description}
-                </p>
+                <p className="text-navy/70 text-sm">{description}</p>
               </Card>
             </motion.div>
           ))}

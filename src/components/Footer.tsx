@@ -1,80 +1,69 @@
-import { Instagram, Facebook, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Container from '@components/Container';
-import Button from '@components/Button';
-import { useComingSoonModal } from '@context/ModalContext';
+import ButtonLink from '@components/ButtonLink';
+import BrandLogo, { Sorprenderte } from '@components/BrandLogo';
+import InstallApp from '@components/InstallApp';
 import { BRAND_COPY } from '@constants/copy';
-
-const LEGAL_LINKS = ['Privacidad', 'Términos', 'Contacto'];
-
-const SOCIAL_LINKS = [
-  { icon: Instagram, label: 'Instagram' },
-  { icon: Facebook, label: 'Facebook' },
-  { icon: Mail, label: 'Correo' },
-] as const;
+import { ROUTES } from '@constants/routes';
 
 /**
- * Footer con el logo completo oficial (variante para fondo oscuro),
- * el CTA final de la Landing y los enlaces institucionales.
+ * Footer con el logo oficial, CTA final y navegación real.
+ * Sin enlaces muertos: lo legal se agregará cuando existan esas
+ * páginas; mientras tanto no se finge que existen.
  */
 export default function Footer() {
-  const openComingSoon = useComingSoonModal();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-navy pt-16 pb-8">
+    <footer className="bg-navy pb-8 pt-16">
       <Container>
         <div className="grid grid-cols-1 gap-12 text-center sm:grid-cols-3 sm:text-left">
           <div className="flex flex-col items-center sm:items-start">
-            <img
-              src="/brand/logo-lockup-dark-bg.svg"
-              alt={`${BRAND_COPY.domain} — ${BRAND_COPY.tagline}`}
-              className="h-14 w-auto"
-            />
+            <BrandLogo dark withTagline />
+            <p className="mt-4 max-w-xs text-sm text-gray-institutional">
+              {BRAND_COPY.domain} — {BRAND_COPY.tagline}. Vendemos emociones, no
+              productos.
+            </p>
           </div>
 
           <div className="flex flex-col items-center sm:items-center">
-            <h2 className="text-2xl font-bold text-white sm:text-3xl">
-              {BRAND_COPY.heroQuestion}
+            <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
+              Haz más fácil <Sorprenderte dark />
             </h2>
             <p className="mt-3 max-w-xs text-sm text-gray-institutional">
-              Crea tu lista en {BRAND_COPY.name} y deja que quienes te
+              Crea tu cuenta y tu lista en {BRAND_COPY.name}, y deja que quienes te
               quieren acierten siempre.
             </p>
-            <Button
-              variant="primary"
-              size="md"
-              className="mt-6"
-              onClick={openComingSoon}
-            >
+            <ButtonLink to={ROUTES.create} className="mt-6">
               Crear mi lista
-            </Button>
+            </ButtonLink>
           </div>
 
-          <div className="flex flex-col items-center gap-6 sm:items-end">
-            <nav className="flex gap-6 text-sm font-semibold text-white">
-              {LEGAL_LINKS.map((label) => (
-                <a key={label} href="#" className="hover:text-orange">
-                  {label}
-                </a>
-              ))}
-            </nav>
-            <div className="flex gap-3">
-              {SOCIAL_LINKS.map(({ icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href="#"
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10"
-                >
-                  <Icon className="h-4 w-4" strokeWidth={2} />
-                </a>
-              ))}
-            </div>
-          </div>
+          <nav
+            className="flex flex-col items-center gap-3 text-sm font-semibold text-white sm:items-end"
+            aria-label="Enlaces del pie de página"
+          >
+            <Link to={ROUTES.create} className="hover:text-orange">
+              Crear mi lista
+            </Link>
+            <Link to={ROUTES.myList} className="hover:text-orange">
+              Mi lista
+            </Link>
+            <Link to={ROUTES.register} className="hover:text-orange">
+              Crear cuenta
+            </Link>
+            <Link to={ROUTES.login} className="hover:text-orange">
+              Ingresar
+            </Link>
+            <Link to={ROUTES.profile} className="hover:text-orange">
+              Mi perfil
+            </Link>
+            <InstallApp variant="footer" />
+          </nav>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-6 text-center text-xs text-gray-institutional">
-          &copy; {year} {BRAND_COPY.name}. Todos los derechos reservados.
+        <div className="border-white/10 mt-14 border-t pt-6 text-center text-xs text-gray-institutional">
+          &copy; {year} {BRAND_COPY.domain}. Todos los derechos reservados.
         </div>
       </Container>
     </footer>

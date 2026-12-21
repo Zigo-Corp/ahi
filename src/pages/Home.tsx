@@ -4,10 +4,9 @@ import HowItWorks from '@components/landing/HowItWorks';
 import FAQ from '@components/landing/FAQ';
 
 /**
- * Landing Page MVP. Sin backend: "Crear lista" / "Crear tu lista" /
- * "Crear mi lista" abren el modal de "muy pronto" (ver ModalContext).
- * El CTA final y los enlaces institucionales viven en el Footer,
- * igual que en la referencia de diseño aprobada.
+ * Landing Page MVP: videoclip de entrada, beneficios, cómo funciona
+ * y FAQ. El CTA principal lleva a crear la lista (con cuenta y
+ * perfil por persona; el invitado que reserva no necesita cuenta).
  */
 export default function Home() {
   return (

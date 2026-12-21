@@ -1,31 +1,90 @@
+import { Link, useNavigate } from 'react-router-dom';
 import Container from '@components/Container';
 import Button from '@components/Button';
-import { useComingSoonModal } from '@context/ModalContext';
+import ButtonLink from '@components/ButtonLink';
+import { useAuth } from '@hooks/useAuth';
+import BrandLogo from '@components/BrandLogo';
+import InstallApp from '@components/InstallApp';
 import { BRAND_COPY } from '@constants/copy';
+import { ROUTES } from '@constants/routes';
 
 /**
- * Navegación superior. Usa el logo completo oficial (no el isotipo
- * solo), en su variante para fondo claro. Sticky: permanece visible
- * durante todo el scroll.
+ * Navegación superior. Con sesión: Mi lista / Perfil / Salir.
+ * Sin sesión: Ingresar / Crear cuenta. En demo sin backend se
+ * muestra el flujo local (Crear lista / Mi lista) + Ingresar.
  */
 export default function Navbar() {
-  const openComingSoon = useComingSoonModal();
+  const { configured, loading, user, profile, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleSignOut() {
+    await signOut();
+    navigate(ROUTES.home);
+  }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-light bg-white">
+    <header className="sticky top-0 z-50 border-b border-gray-light bg-cream/95 backdrop-blur">
       <Container>
-        <nav className="flex h-20 items-center justify-between">
-          <a href="/" aria-label={`${BRAND_COPY.domain} — inicio`}>
-            <img
-              src="/brand/logo-lockup-light-bg.svg"
-              alt={`${BRAND_COPY.domain} — ${BRAND_COPY.tagline}`}
-              className="h-10 w-auto sm:h-11"
-            />
-          </a>
+        <nav
+          className="flex min-h-20 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3"
+          aria-label="Navegación principal"
+        >
+          <Link to={ROUTES.home} aria-label={`${BRAND_COPY.domain} — inicio`}>
+            <BrandLogo />
+          </Link>
 
-          <Button variant="primary" size="sm" onClick={openComingSoon}>
-            Crear lista
-          </Button>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <ButtonLink to={ROUTES.explore} variant="ghost" size="sm">
+              Explorar
+            </ButtonLink>
+            <InstallApp />
+            {configured && loading ? (
+              <span className="text-navy/60 text-sm" aria-live="polite">
+                Cargando…
+              </span>
+            ) : configured && user ? (
+              <>
+                <ButtonLink to={ROUTES.myList} variant="ghost" size="sm">
+                  Mi lista
+                </ButtonLink>
+                <ButtonLink to={ROUTES.profile} variant="ghost" size="sm">
+                  {profile?.displayName ? `Perfil (${profile.displayName})` : 'Perfil'}
+                </ButtonLink>
+                <ButtonLink to={ROUTES.create} size="sm">
+                  Crear lista
+                </ButtonLink>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => void handleSignOut()}
+                >
+                  Salir
+                </Button>
+              </>
+            ) : configured ? (
+              <>
+                <ButtonLink to={ROUTES.login} variant="ghost" size="sm">
+                  Ingresar
+                </ButtonLink>
+                <ButtonLink to={ROUTES.register} size="sm">
+                  Crear cuenta
+                </ButtonLink>
+              </>
+            ) : (
+              <>
+                <ButtonLink to={ROUTES.myList} variant="ghost" size="sm">
+                  Mi lista
+                </ButtonLink>
+                <ButtonLink to={ROUTES.login} variant="ghost" size="sm">
+                  Ingresar
+                </ButtonLink>
+                <ButtonLink to={ROUTES.create} size="sm">
+                  Crear lista
+                </ButtonLink>
+              </>
+            )}
+          </div>
         </nav>
       </Container>
     </header>

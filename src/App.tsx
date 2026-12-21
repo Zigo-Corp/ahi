@@ -1,12 +1,12 @@
 import { RouterProvider } from 'react-router-dom';
 import { router } from './router';
-import { ModalProvider } from '@context/ModalContext';
+import { AuthProvider } from '@context/AuthContext';
 
 function App() {
   return (
-    <ModalProvider>
+    <AuthProvider>
       <RouterProvider router={router} />
-    </ModalProvider>
+    </AuthProvider>
   );
 }
 

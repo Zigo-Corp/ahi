@@ -1,52 +1,40 @@
 import type { Config } from 'tailwindcss';
 
-/**
- * Sistema de diseño de "ahí" — paleta oficial de marca.
- *
- * IMPORTANTE: no agregar colores fuera de esta paleta. Cualquier
- * necesidad visual nueva (hover, disabled, overlay...) debe resolverse
- * con opacidad/mezcla de estos 9 colores, nunca con un hex nuevo.
- * Todo se referencia vía variables CSS (src/styles/globals.css) para
- * poder ajustar la paleta a futuro desde un solo lugar.
- */
+/** Sistema de diseño ahí.com V3 aprobada (2026-12-20). */
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        navy: 'var(--color-navy)', // #1E2B50 — fondo principal, header, footer
-        orange: 'var(--color-orange)', // #FF7B16 — botones y CTA
-        white: 'var(--color-white)', // #FFFFFF
+        navy: 'var(--color-navy)',
+        orange: 'var(--color-orange)',
+        lavender: 'var(--color-lavender)',
+        cream: 'var(--color-cream)',
+        plum: 'var(--color-plum)',
+        white: 'var(--color-white)',
         gray: {
-          institutional: 'var(--color-gray-institutional)', // #A9A9A9 — subtítulos
-          light: 'var(--color-gray-light)', // #EAEAEA — bordes, divisores, tarjetas
+          institutional: 'var(--color-gray-institutional)',
+          light: 'var(--color-gray-light)',
         },
-        success: 'var(--color-success)', // #2E8B57
-        wine: 'var(--color-wine)', // #8B1E3F — alertas, favoritos
-        link: 'var(--color-link)', // #3F66D7 — enlaces, seleccionados
-        black: 'var(--color-black)', // #111111 — sombras, texto de alto contraste
+        success: 'var(--color-success)',
+        wine: 'var(--color-wine)',
+        link: 'var(--color-link)',
+        black: 'var(--color-black)',
       },
       fontFamily: {
         sans: ['Nunito', 'system-ui', '-apple-system', 'sans-serif'],
       },
       fontWeight: {
-        extralight: '200',
-        regular: '400',
-        semibold: '600',
-        bold: '700',
+        extralight: '200', light: '300', regular: '400', medium: '500',
+        semibold: '600', bold: '700', extrabold: '800', black: '900',
       },
-      borderRadius: {
-        card: '1.25rem',
-        control: '0.75rem',
-      },
+      borderRadius: { card: '1.25rem', control: '0.75rem' },
       boxShadow: {
-        premium: '0 20px 60px -15px rgba(17, 17, 17, 0.35)',
-        card: '0 8px 30px -10px rgba(17, 17, 17, 0.12)',
+        premium: '0 20px 60px -15px rgba(43, 27, 61, 0.30)',
+        card: '0 8px 30px -10px rgba(43, 27, 61, 0.12)',
       },
-      transitionTimingFunction: {
-        premium: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      },
+      transitionTimingFunction: { premium: 'cubic-bezier(0.16, 1, 0.3, 1)' },
     },
   },
   plugins: [],

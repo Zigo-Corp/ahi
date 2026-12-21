@@ -1,17 +1,18 @@
 /**
- * Copy oficial de marca. Centralizado para que un cambio de tono o
- * de wording no obligue a buscar strings dentro de componentes.
- *
- * "él regalo perfecto" es el eslogan oficial confirmado por el
- * cliente, tal cual, con tilde. No modificar sin autorización.
+ * Copy oficial V3 aprobada por Rubén (2026-12-20).
+ * "sorprenderte" es una sola palabra en minúsculas: se diferencia
+ * solo por color (sorprender azul + te naranja, sin espacio).
+ * Firma: ahí.com, el regalo perfecto (sin tilde en "el").
+ * Dominio real ahí.com; forma técnica xn--ah-oja.com.
  */
 export const BRAND_COPY = {
   name: 'ahí',
-  /** Solo para mostrar en pantalla (logo, copy). La URL real es ahi.com, sin tilde — ver README §7. */
   domain: 'ahí.com',
-  tagline: 'él regalo perfecto',
+  tagline: 'el regalo perfecto',
   heroQuestion: '¿No sabes qué regalarle?',
   heroAnswer: 'ahí descubre lo que desea recibir.',
   heroSupporting:
-    'Crea tu lista de deseos, compártela con quienes te quieren, y no vuelvas a adivinar un regalo.',
+    'Crea tu perfil y tu lista de ilusiones, compártela con quienes te quieren, y deja de adivinar regalos.',
+  profilePhrase:
+    'Si quieres sorprenderme, esto es lo que me emociona en este momento de mi vida.',
 } as const;

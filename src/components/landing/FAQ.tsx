@@ -12,7 +12,7 @@ const FAQS = [
   {
     question: '¿La persona ve que ya elegí su regalo?',
     answer:
-      'No. Puede marcar un deseo como "reservado" para evitar duplicados, sin que el dueño de la lista se entere de quién ni qué.',
+      'No. Quien te regale marca “Yo me encargo” en secreto y tú nunca ves quién eligió qué. Así no se repiten regalos y la sorpresa se mantiene.',
   },
   {
     question: '¿Necesito pagar para usar ahí?',
@@ -20,15 +20,20 @@ const FAQS = [
       'Esta primera versión es completamente gratuita mientras seguimos construyendo el producto.',
   },
   {
-    question: '¿Cuándo puedo crear mi cuenta?',
+    question: '¿Necesito crear cuenta?',
     answer:
-      'Muy pronto. Estamos terminando el registro y el resto de la experiencia — esta Landing es el primer paso público del proyecto.',
+      'Solo si vas a crear tu lista: tu cuenta guarda tu perfil y tu lista para editarla cuando quieras. Quien te regale no necesita cuenta: abre tu enlace, elige y marca “Yo me encargo” en secreto.',
+  },
+  {
+    question: '¿Cómo comparto mi lista?',
+    answer:
+      'Al crearla obtienes un enlace ahí.com/usuario y enlace corto para WhatsApp, Facebook, Instagram, QR o copiar y pegar donde prefieras.',
   },
 ] as const;
 
 export default function FAQ() {
   return (
-    <section className="bg-gray-light py-24">
+    <section className="bg-cream py-20">
       <Container size="narrow">
         <motion.div
           initial="hidden"
@@ -46,16 +51,16 @@ export default function FAQ() {
           {FAQS.map(({ question, answer }) => (
             <details
               key={question}
-              className="group rounded-control border border-gray-institutional/30 bg-white px-5 py-4 shadow-card"
+              className="border-gray-institutional/30 group rounded-control border bg-white px-5 py-4 shadow-card"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-semibold text-navy">
                 {question}
                 <ChevronDown
-                  className="h-5 w-5 shrink-0 text-gray-institutional transition-transform duration-300 ease-premium group-open:rotate-180"
+                  className="text-navy/60 h-5 w-5 shrink-0 transition-transform duration-300 ease-premium group-open:rotate-180"
                   strokeWidth={2}
                 />
               </summary>
-              <p className="mt-3 text-sm text-gray-institutional">{answer}</p>
+              <p className="text-navy/70 mt-3 text-sm">{answer}</p>
             </details>
           ))}
         </div>
