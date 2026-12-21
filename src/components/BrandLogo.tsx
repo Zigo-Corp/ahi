@@ -40,7 +40,7 @@ export default function BrandLogo({
       <Isotipo className="h-11 w-11 shrink-0" dark={dark} />
       <span className="flex flex-col leading-none">
         <span className={`font-sans text-3xl font-black tracking-tight ${dark ? 'text-white' : 'text-navy'}`}>
-          ah<span className="relative inline-block">ı<span aria-hidden="true" className="absolute -top-1 left-1/2 h-1.5 w-4 -translate-x-1/3 -rotate-[30deg] rounded-full bg-orange" /></span>
+          ah<span className="relative inline-block">ı<span aria-hidden="true" className="absolute left-1/2 top-[-1px] h-1.5 w-4 -translate-x-[calc(33.333%+1px)] -rotate-[30deg] rounded-full bg-orange" /></span>
           <span className={dark ? 'text-orange' : 'text-lavender'}>.com</span>
           {trademark && <sup className="ml-0.5 align-super text-[0.45em] font-extrabold">™</sup>}
         </span>

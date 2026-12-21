@@ -15,6 +15,7 @@ import {
 } from '@services/auth';
 import type { Profile, ProfileInput } from '@services/auth';
 import { AuthContext } from '@context/auth-context';
+import { rememberDeviceOwner } from '@services/deviceOwner';
 
 /**
  * Sesión persistente de Supabase Auth + perfil de la persona.
@@ -56,7 +57,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     void fetchProfile(user).then((loaded) => {
-      if (active) setProfile(loaded);
+      if (!active) return;
+      setProfile(loaded);
+      // Este dispositivo queda marcado como del dueño: aunque luego
+      // cierre sesión, su lista no le mostrará reservas.
+      if (loaded?.username) {
+        rememberDeviceOwner({ username: loaded.username, ownerId: user.id });
+      }
     });
     return () => {
       active = false;

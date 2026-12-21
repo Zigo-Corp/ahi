@@ -16,6 +16,7 @@ import {
   reserveWish,
 } from '@services/wishlist';
 import type { Occasion, Wish } from '@services/wishlist';
+import { isDeviceOwnerOf } from '@services/deviceOwner';
 import {
   cancelRemoteReservation,
   fetchGuestWishlist,
@@ -33,6 +34,7 @@ interface SharedWish extends Wish {
 interface SharedView {
   listId: string;
   ownerId?: string;
+  ownerUsername?: string | null;
   recipientName: string;
   occasion: Occasion;
   eventDate?: string;
@@ -91,16 +93,24 @@ export default function SharedList() {
             return;
           }
           const mine = loadMyGuestReservations();
+          const deviceOwner = isDeviceOwnerOf({
+            username: guest.ownerUsername,
+            ownerId: guest.ownerId,
+          });
           setView({
             listId: guest.id,
             ownerId: guest.ownerId,
+            ownerUsername: guest.ownerUsername,
             recipientName: guest.recipientName,
             occasion: guest.occasion,
             eventDate: guest.eventDate,
             mode: 'remote',
+            // En el dispositivo del dueño ni siquiera guardamos el
+            // estado: no debe filtrarse por pantalla ni por datos.
             wishes: guest.wishes.map((wish) => ({
               ...wish,
-              mine: mine.has(wish.id),
+              reserved: deviceOwner ? false : wish.reserved,
+              mine: deviceOwner ? false : mine.has(wish.id),
             })),
           });
         } else if (demoList) {
@@ -162,11 +172,17 @@ export default function SharedList() {
     );
   }
 
-  // El dueño nunca ve estado de reserva ni botón: no arruinar la sorpresa.
-  const isOwner =
+  // El dueño nunca ve estado de reserva ni botón: no arruinar la
+  // sorpresa. Vale logueado y también sin sesión en su dispositivo.
+  const isLoggedOwner =
     view.mode === 'remote'
       ? Boolean(user && view.ownerId && user.id === view.ownerId)
       : loadOwnWishlist()?.id === view.listId;
+  const isDeviceOwner =
+    view.mode === 'remote' &&
+    !user &&
+    isDeviceOwnerOf({ username: view.ownerUsername, ownerId: view.ownerId });
+  const isOwner = isLoggedOwner || isDeviceOwner;
 
   async function handleReserve(wish: SharedWish) {
     if (!view) return;
@@ -295,8 +311,9 @@ export default function SharedList() {
               aria-live="polite"
               className="mt-4 rounded-control bg-lavender/10 px-4 py-3 text-sm font-semibold text-navy"
             >
-              Estás viendo tu lista como dueño: tus invitados sí ven qué ya se
-              encargaron, tú no, para no arruinar la sorpresa.
+              {isDeviceOwner
+                ? 'Esta es tu lista en tu dispositivo: para no arruinar la sorpresa no ves qué ya se encargaron. Inicia sesión para administrarla.'
+                : 'Estás viendo tu lista como dueño: tus invitados sí ven qué ya se encargaron, tú no, para no arruinar la sorpresa.'}
             </p>
           ) : (
             <p className="text-navy/70 mt-4">

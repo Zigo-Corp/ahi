@@ -6,6 +6,7 @@ import Button from '@components/Button';
 import ButtonLink from '@components/ButtonLink';
 import GroupedWishes from '@components/wishlist/GroupedWishes';
 import { useAuth } from '@hooks/useAuth';
+import { isDeviceOwnerOf } from '@services/deviceOwner';
 import { ROUTES } from '@constants/routes';
 import { BRAND_COPY } from '@constants/copy';
 import {
@@ -38,8 +39,14 @@ export default function PublicProfile() {
         if (!active) return;
         setProfile(found);
         const mine = loadMyGuestReservations();
+        const deviceOwner = Boolean(
+          found &&
+            isDeviceOwnerOf({ username: found.username, ownerId: found.ownerId })
+        );
         setWishes((found?.wishlist?.wishes ?? []).map((w) => ({
-          ...w, mine: mine.has(w.id),
+          ...w,
+          reserved: deviceOwner ? false : w.reserved,
+          mine: deviceOwner ? false : mine.has(w.id),
         })));
       } catch {
         if (active) setProfile(null);
@@ -108,14 +115,19 @@ export default function PublicProfile() {
     );
   }
 
-  // El dueño nunca ve estado de reserva ni botón en su propio perfil.
-  const isOwner = Boolean(
+  // El dueño nunca ve estado de reserva ni botón en su propio
+  // perfil: logueado, y también sin sesión en su dispositivo.
+  const isLoggedOwner = Boolean(
     user &&
       ((profile.ownerId && user.id === profile.ownerId) ||
         (profile.wishlist?.ownerId && user.id === profile.wishlist.ownerId) ||
         (ownProfile?.username &&
           ownProfile.username.toLowerCase() === profile.username.toLowerCase()))
   );
+  const isDeviceOwner =
+    !user &&
+    isDeviceOwnerOf({ username: profile.username, ownerId: profile.ownerId });
+  const isOwner = isLoggedOwner || isDeviceOwner;
 
   const birthday = profile.birthdayMonthDay
     ? new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long' }).format(
@@ -160,8 +172,9 @@ export default function PublicProfile() {
               aria-live="polite"
               className="mt-6 rounded-control bg-lavender/10 px-4 py-3 text-sm font-semibold text-navy"
             >
-              Estás viendo tu lista como dueño: tus invitados sí ven qué ya se
-              encargaron, tú no, para no arruinar la sorpresa.
+              {isDeviceOwner
+                ? 'Este es tu perfil en tu dispositivo: para no arruinar la sorpresa no ves qué ya se encargaron. Inicia sesión para administrarlo.'
+                : 'Estás viendo tu lista como dueño: tus invitados sí ven qué ya se encargaron, tú no, para no arruinar la sorpresa.'}
             </p>
           )}
 

@@ -99,6 +99,7 @@ src/
 supabase/
   migrations/   0001_ahi_mvp.sql (tablas, RLS, RPC, bucket fotos)
                 0002_ahi_imagenes.sql (foto por ilusión, idempotente)
+                0003_dueno_sin_reservas.sql (dueño sin estado de reserva, idempotente)
 public/
   media/        Videoclip de entrada + poster
   brand/        Isotipo í plano + logotipos V3
