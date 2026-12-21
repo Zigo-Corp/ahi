@@ -30,7 +30,7 @@ export default function Navbar() {
           aria-label="Navegación principal"
         >
           <Link to={ROUTES.home} aria-label={`${BRAND_COPY.domain} — inicio`}>
-            <span className="-my-1 inline-block origin-left translate-y-[3px] scale-90 sm:my-0 sm:scale-100"><BrandLogo withTagline trademark /></span>
+            <span className="-my-1 inline-block origin-left translate-y-[3px] scale-90 sm:my-0 sm:scale-100"><BrandLogo withTagline trademark headerFineTune /></span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
