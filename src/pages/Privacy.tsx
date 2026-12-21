@@ -77,7 +77,13 @@ export default function Privacy() {
             <p>
               Puedes acceder a tus datos, corregirlos desde tu perfil y pedir
               la eliminación de tu cuenta y tus datos escribiéndonos a{' '}
-              <strong>[correo de contacto]</strong>. Atenderemos tu solicitud
+              <a
+                href="mailto:admin@zigoclub.app"
+                className="font-semibold text-violet-700 underline decoration-orange-400 decoration-2 underline-offset-2 hover:text-violet-900"
+              >
+                admin@zigoclub.app
+              </a>
+              . Atenderemos tu solicitud
               conforme a la legislación mexicana de protección de datos
               personales.
             </p>
