@@ -42,13 +42,13 @@ export default function BrandLogo({
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <Isotipo className="h-11 w-11 shrink-0" dark={dark} />
       <span className="flex flex-col leading-none">
-        <span className={`font-sans text-3xl font-black tracking-tight ${dark ? 'text-white' : 'text-navy'}`}>
+        <span className={`font-sans text-3xl font-black tracking-tight ${dark ? 'text-white' : 'text-navy'} ${headerFineTune ? 'translate-y-[2px]' : ''}`}>
           ah<span className="relative inline-block">ı<span aria-hidden="true" className={`absolute left-1/2 ${headerFineTune ? 'top-0' : 'top-[-1px]'} h-1.5 w-4 -translate-x-[calc(33.333%+1px)] -rotate-[30deg] rounded-full bg-orange`} /></span>
           <span className={dark ? 'text-orange' : 'text-lavender'}>.com</span>
-          {trademark && <sup className={`ml-0.5 align-super text-[0.45em] font-extrabold ${headerFineTune ? 'inline-block -translate-x-[2px] translate-y-[3px]' : ''}`}>™</sup>}
+          {trademark && <sup className={`ml-0.5 align-super text-[0.45em] font-extrabold ${headerFineTune ? 'inline-block -translate-x-[4px] translate-y-[5px]' : ''}`}>™</sup>}
         </span>
         {withTagline && (
-          <span className={`mt-1 font-sans text-sm font-bold text-orange ${headerFineTune ? '-translate-y-[3px]' : ''}`}>el regalo perfecto</span>
+          <span className={`mt-1 font-sans text-sm font-bold text-orange ${headerFineTune ? '-translate-y-[5px]' : ''}`}>el regalo perfecto</span>
         )}
       </span>
     </span>
