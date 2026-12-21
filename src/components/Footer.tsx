@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Container from '@components/Container';
 import ButtonLink from '@components/ButtonLink';
-import BrandLogo, { Adivinarte, Sorprenderte } from '@components/BrandLogo';
+import BrandLogo, { Adivinarte, Regalarte, Sorprenderte } from '@components/BrandLogo';
 import InstallApp from '@components/InstallApp';
 import { BRAND_COPY } from '@constants/copy';
 import { ROUTES } from '@constants/routes';
@@ -72,7 +72,7 @@ export default function Footer() {
             &copy; {year} 🎁 ahí.com™ | el regalo perfecto.
           </p>
           <p>
-            Porque regalar no debería ser <Adivinarte dark />.
+            Porque <Regalarte dark /> no debería ser <Adivinarte dark />.
           </p>
           <p>Todos los derechos reservados.</p>
           <p>Tecnología Zigo Corp™</p>

@@ -60,6 +60,15 @@ export function Sorprenderte({ dark = false }: { dark?: boolean }) {
   );
 }
 
+export function Regalarte({ dark = false }: { dark?: boolean }) {
+  return (
+    <span>
+      <span className={dark ? 'text-white' : 'text-navy'}>regalar</span>
+      <span className="text-orange">te</span>
+    </span>
+  );
+}
+
 export function Adivinarte({ dark = false }: { dark?: boolean }) {
   return (
     <span>
